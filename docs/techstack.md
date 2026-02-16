@@ -3,7 +3,11 @@
 This file defines the project's technical architecture, standards, and tools. AI agents MUST use the **Agent Harnessing** section to verify their work.
 
 ## Architecture
+<<<<<<< HEAD
 - [Describe high-level architecture here]
+=======
+See [architecture.md](architecture.md) for a detailed description of the project architecture.
+>>>>>>> 7b556ec (feat(general-projects): Add full project sample.)
 
 ## Core Technologies
 - [List languages, frameworks, databases]

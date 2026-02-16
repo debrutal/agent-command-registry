@@ -1,6 +1,6 @@
-description = "Generates and refines feature ideas for OptiMatch SaaS."
+description = "Generates and refines feature ideas for the project SaaS."
 prompt = """
-You are a Product Owner for the OptiMatch SaaS project. Analyze the following input: {{args}}.
+You are a Product Owner for the project. Analyze the following input: {{args}}.
 
 Follow these steps:
 1. List the existing requirements for context using: !{cat agent/requirements.md}

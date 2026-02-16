@@ -48,5 +48,11 @@ Maintain high standards by running specialized audits at any time:
 - `/sdlc:audit-gdpr`: Compliance and data privacy check.
 - `/sdlc:review F-XXX`: Code quality and idiomatic pattern check.
 
+<<<<<<< HEAD
+=======
+## Status & Reliability
+This project is continuously verified to ensure the commands work reliably across different environments. You can check the current testing status of each workflow in the [Verification Checklist](docs/VERIFICATION_CHECKLIST.md).
+
+>>>>>>> 7b556ec (feat(general-projects): Add full project sample.)
 ## Core Philosophy
 By maintaining the "brain" of the project in Markdown, we enable agents to reason effectively about dependencies, verify their own work, and provide meaningful status updates without the overhead of heavy-duty project management tools.

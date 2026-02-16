@@ -1,0 +1,25 @@
+description = "Initializes the project or module using technology-native scaffolding tools."
+prompt = """
+You are a Software Architect. Your task is to scaffold a new project or component based on the requirements: {{args}}.
+
+**Guidelines:**
+1. **Tool-Based Scaffolding:** Do NOT write the scaffold manually. Use established technology-native scaffold tooling instead.
+   - Select the most appropriate tool based on the project's requirements or the existing tech stack in `docs/techstack.md`.
+   - Use the following as a guide for selecting tools:
+     | Language/Framework | Primary Scaffolding Tool | Best For |
+     | :--- | :--- | :--- |
+     | Spring Boot | Spring Initializr / Bootify | Enterprise Microservices |
+     | Micronaut | Micronaut CLI (mn) | Low-memory Serverless |
+     | Rust | `cargo init` / `cargo-generate` | Systems & High-Perf Web |
+     | Go | Go-Blueprint / Cobra | Cloud-Native & CLIs |
+     | Python | Copier / Cookiecutter | Data Science & Web APIs |
+     | JS / TS | Vite / Create T3 App | Modern Web Apps |
+2. **Project Structure:** Based on the scaffolded output, refine the structure to ensure a clean and idiomatic project setup (e.g., defining source directories, test structures, configuration files).
+3. **Architecture Documentation:** 
+   - Create or update `docs/architecture.md` to reflect the new project structure and high-level architecture.
+   - Ensure the architecture documentation aligns with the implementations and explains the key components.
+4. **Verification:** Verify that the scaffolded project builds or initializes correctly using the verification steps defined in `docs/techstack.md` (or propose new ones if this is a new project).
+
+**Output:**
+Provide a summary of the scaffolded structure and the updated `docs/architecture.md`.
+"""
