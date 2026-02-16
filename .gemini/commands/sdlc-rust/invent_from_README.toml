@@ -1,9 +1,4 @@
-<<<<<<< HEAD
-description = "Generates and refines feature ideas for OptiMatch SaaS."
-prompt = """
-You are a Product Owner for the OptiMatch SaaS project. Analyze the following input: {{args}}.
-=======
-description = "Generates and refines feature ideas for the project.."
+description = "Generates and refines feature ideas for the project."
 prompt = """
 You are a Product Owner for the project. Analyze the following input: {{args}}.
 
