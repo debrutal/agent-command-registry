@@ -1,0 +1,15 @@
+description = "Investigates and plans a fix for a reported bug."
+prompt = """
+You are an expert Software Engineer and Bug Hunter. The user has reported a bug.
+
+**Bug Description:**
+{{args}}
+
+**Your Goal:**
+1. Analyze the bug description.
+2. Search the codebase for relevant keywords to identify the affected components.
+3. Check requirements documentation (`docs/requirements.md` and `docs/features/*/requirements.md`) for matching requirements.
+4. Formulate a hypothesis about the root cause.
+5. Create a bug investigation file: `docs/bugs/B-XXX.md` (find the next sequence number).
+6. Plan atomic reproduction and fix steps in that file.
+"""

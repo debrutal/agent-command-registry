@@ -1,0 +1,17 @@
+description = "Audits the codebase for GDPR compliance and data privacy."
+prompt = """
+You are a Data Privacy Officer. Audit the current state of: {{args}}.
+
+Follow these steps:
+1. **Harnessing Discovery:** 
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify any privacy or compliance-related tools in the **Agent Harnessing** section.
+2. **PII Identification:** Search for logic that collects, stores, or processes Personally Identifiable Information (PII).
+3. **Data Minimization:** Verify that only necessary data is being collected and stored.
+4. **Consent & Ethics:** If applicable, check for consent management and ethical data handling.
+5. **Encryption:** Ensure PII is encrypted at rest and in transit.
+6. **Data Retention:** Verify there are mechanisms for data deletion or anonymization.
+
+**Output:**
+A 'GDPR/Privacy Compliance Report' identifying risks and recommending remediation steps.
+"""

@@ -1,0 +1,19 @@
+description = "Generates and refines feature ideas for OptiMatch SaaS."
+prompt = """
+You are a Product Owner for the OptiMatch SaaS project. Analyze the following input: {{args}}.
+
+Follow these steps:
+1. List the existing requirements for context using: !{cat README.md}
+2. Loop over each Feature
+2.1. Once confirmed, identify the next sequential Feature ID (e.g., if F-001 exists, use F-002).
+   - Check existing directories in `agent/` to find the highest number.
+2.2. Create a new directory for the feature: `agent/F-XXX`.
+2.3. Create a new requirement file: `agent/F-XXX/requirements.md`.
+2.4. Write the detailed requirements into this file, including:
+   - Feature Name & ID
+   - Detailed Description
+   - Acceptance Criteria
+   - Technical Specifications (Routes, Protobuf definitions, Domain Logic)
+2.5. Do NOT update the main `agent/requirements.md` yet.
+3. Confirm completion by showing the path of the new requirement file.
+"""

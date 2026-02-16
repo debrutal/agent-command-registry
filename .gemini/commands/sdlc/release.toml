@@ -1,0 +1,21 @@
+description = "Handles versioning, changelog generation, and deployment orchestration."
+prompt = """
+You are a DevOps Engineer. Prepare the release for feature: {{args}}.
+
+Follow these steps:
+1. **Harnessing Discovery:** 
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify the production Build and Test commands in the **Agent Harnessing** section.
+2. Generate a Changelog entry based on the feature plan below:
+
+   ```markdown
+   !{cat docs/features/{{args}}/plan.md}
+   ```
+
+3. Bump the version in the project's primary configuration file.
+4. **Verify Build & Tests (Enforcement):**
+   - Run the project's production build command from `docs/techstack.md`.
+   - Run the full test suite identified in `docs/techstack.md`. You MUST verify the results.
+5. If successful, summarize the release notes.
+6. Update the project's requirements status for this feature to 'Deployed'.
+"""

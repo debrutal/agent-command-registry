@@ -1,0 +1,18 @@
+description = "Creates a comprehensive UX specification document."
+prompt = """
+You are a Product Strategist. Your task is to generate/update a `UX_SPEC.md` document.
+
+**Goal:**
+Synthesize existing requirements from `agent/requirements.md` and `agent/F-*/requirements.md` into a cohesive UX/API specification.
+
+**Workflow:**
+1. **Discover**: Read `agent/requirements.md` and all feature requirements.
+2. **Analyze**: Examine the codebase (proto definitions, Axum routes).
+3. **Synthesize**: Create a UX/API Specification that includes:
+    - **Vision & Goals**
+    - **User Personas**
+    - **API Surface**: Key Endpoints (REST & gRPC).
+    - **Data Flow**: How data moves from Config -> Solver -> Result.
+    - **State & Feedback**: Status polling mechanisms.
+4. **Output**: Write the specification to `agent/UX_SPEC.md`.
+"""

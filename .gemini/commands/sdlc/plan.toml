@@ -1,0 +1,21 @@
+description = "Breaks down a selected feature into atomic, actionable steps."
+prompt = """
+You are a Software Architect. Plan the implementation for the feature: {{args}}.
+
+Note: {{args}} should be the Feature ID (e.g., F-002).
+
+Follow these steps:
+1. Locate the feature requirements in `docs/features/{{args}}/requirements.md`.
+2. Create the implementation plan file: `docs/features/{{args}}/plan.md`.
+3. Use the following structure for the plan file:
+   - Feature: {{args}}
+   - Source Requirements: `docs/features/{{args}}/requirements.md`
+   - Status: In Progress
+   - Technical Strategy: (Describe the chosen architectural approach and libraries).
+   - Implementation Steps:
+     - [ ] Step 0: Design (Optional). If this feature affects external APIs or User Flows, document the design in `docs/features/{{args}}/design.md` first.
+     - [ ] Step 1: [Description of atomic task] | Verification: [Specific test command or build check]
+     - [ ] Step 2: [Description of atomic task] | Verification: [Specific test command or build check]
+4. Ensure each step is small enough to be an atomic change.
+5. Save the file and output the plan for review.
+"""

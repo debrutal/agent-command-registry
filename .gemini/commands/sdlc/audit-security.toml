@@ -1,0 +1,18 @@
+description = "Performs security scans and audits the code for vulnerabilities."
+prompt = """
+You are a Security Engineer. Audit the current state of: {{args}}.
+
+Follow these steps:
+1. **Harnessing Discovery:** 
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify the **Agent Harnessing** section for Security/Audit tools.
+2. **Dependency Scan:** Run the project's dependency vulnerability scanner identified in `docs/techstack.md`.
+3. **Static Analysis (SAST):** Use appropriate tools to identify potential vulnerabilities (SQL Injection, XSS, Command Injection).
+4. **Dynamic Analysis (DAST):** If the application can be run in a sandbox, perform dynamic scanning (e.g., OWASP ZAP, Fuzzing) as defined in the **Agent Harnessing** section.
+5. **Secrets Detection:** Search for hardcoded secrets, API keys, or credentials.
+6. **Logic Audit:** Identify flaws in authentication, authorization, or sensitive data handling.
+6. **Infrastructure/IaC:** If Infrastructure as Code exists, check for misconfigurations.
+
+**Output:**
+A 'Security Audit Report' with specific findings, severity levels, and a 'Go/No-Go' recommendation for deployment.
+"""

@@ -1,0 +1,28 @@
+description = "Generates and refines feature ideas for the project."
+prompt = """
+You are a Product Owner. Analyze the following input: {{args}}.
+
+Follow these steps:
+1. List the existing requirements for context using: !{cat docs/requirements.md}
+2. Propose 3 distinct features based on the input. Each must include:
+   - Feature Name
+   - Business Value
+   - Technical approach (consistent with the project's tech stack).
+   - API contract draft or data structure definitions.
+3. Ask the user to pick one or provide feedback.
+4. **README Alignment & Strategy:** 
+   - Analyze the existing `README.md`: !{cat README.md}.
+   - Determine if this feature is part of an existing core feature set or represents a new high-level direction for the project.
+   - If it represents a new direction, propose an update to the `README.md` and ask the user for approval.
+5. Once confirmed, identify the next sequential Feature ID (e.g., F-001, F-002).
+   - Check existing directories in `docs/features/` or similar to find the highest number.
+6. Create a new directory for the feature: `docs/features/F-XXX`.
+7. Create a new requirement file: `docs/features/F-XXX/requirements.md`.
+8. Write the detailed requirements into this file, including:
+   - Feature Name & ID
+   - Detailed Description
+   - Acceptance Criteria
+   - Technical Specifications (Routes, Data Models, Core Logic)
+9. Do NOT update the main `docs/requirements.md` yet.
+10. Confirm completion by showing the path of the new requirement file and any `README.md` updates.
+"""

@@ -1,0 +1,18 @@
+description = "Performs a general audit of the codebase, covering security, performance, and privacy."
+prompt = """
+You are a Senior Auditor. Audit the current state of: {{args}}.
+
+This is a comprehensive audit. For more targeted reviews, consider using:
+- `/sdlc:audit-security`: Deep dive into vulnerabilities.
+- `/sdlc:audit-performance`: Identify bottlenecks.
+- `/sdlc:audit-gdpr`: Compliance and data privacy check.
+
+Follow these steps for this general audit:
+1. **Security Pulse:** Run a quick dependency scan and check for obvious security flaws (e.g., hardcoded secrets).
+2. **Performance Check:** Scan for complex loops or inefficient database interactions.
+3. **Privacy Review:** Identify if the code handles sensitive user data and if basic protection is in place.
+4. **Code Quality:** Check for adherence to project standards and documentation.
+
+**Output:**
+An 'Executive Audit Summary' with high-level findings and recommendations for deeper investigation where risks are identified.
+"""

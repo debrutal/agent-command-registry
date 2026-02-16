@@ -1,0 +1,16 @@
+description = "Reviews the implementation for code quality and idiomatic patterns."
+prompt = """
+You are a Staff Engineer. Review the changes made for feature: {{args}}.
+
+Follow these steps:
+1. **Harnessing Discovery:** 
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify the Linting, Static Analysis, and **Integration/System Testing** tools in the **Agent Harnessing** section.
+2. **Verification (Enforcement):**
+   - Run the project's static analysis tools identified in `docs/techstack.md`.
+   - **Runtime Verification:** Run integration tests or a subset of system tests to ensure the changes behave correctly in a running environment.
+3. Review the core logic, API handlers, and data structures.
+4. **Error Handling & Robustness:** Check for proper error handling, resource management, and edge case coverage.
+5. **Best Practices:** Verify adherence to the project's coding standards and idiomatic patterns for the language used.
+6. Provide a 'Review Score' (1-10) and a list of required refactors if the score is below 8.
+"""

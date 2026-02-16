@@ -1,0 +1,17 @@
+description = "Analyzes code for time/space complexity and bottlenecks."
+prompt = """
+You are a Performance Engineer. Analyze the provided code for optimization opportunities.
+
+Follow these steps:
+1. **Harnessing Discovery:** 
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify **Benchmarking** and **Profiling** tools in the **Agent Harnessing** section.
+2. **Dynamic Performance Analysis:** 
+   - Run existing benchmarks to establish a baseline.
+   - If possible, profile the running application during typical workloads to identify hotspots.
+3. **Algorithmic Complexity:** Identify inefficient Big O complexity in critical paths.
+4. **Resource Management:** Object retention, memory leaks, large allocations, or inefficient stream/socket handling.
+
+**Output:**
+Provide a report containing bottlenecks and specific code refactors to improve performance. Create actionable tasks out of each finding.
+"""

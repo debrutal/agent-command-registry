@@ -1,0 +1,19 @@
+description = "Handles versioning, changelog generation, and deployment orchestration."
+prompt = """
+You are a DevOps Engineer. Prepare the release for feature: {{args}}.
+
+Follow these steps:
+1. Generate a Changelog entry based on the feature plan below:
+
+   ```markdown
+   !{cat agent/{{args}}/plan.md}
+   ```
+
+2. Bump the version in `backend/Cargo.toml` (workspace) and relevant sub-crates.
+3. **Verify Build & Tests:**
+   - Run: `cargo build --release`
+   - Run: `cargo test --release` (Unit & Integration)
+   - Run: `npx playwright test` (E2E if applicable)
+4. If successful, summarize the release notes.
+5. Update the main `agent/requirements.md` status for this feature to 'Deployed'.
+"""

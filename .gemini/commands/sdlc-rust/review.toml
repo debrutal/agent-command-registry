@@ -1,0 +1,14 @@
+description = "Reviews the implementation for code quality and Rust idiomatic patterns."
+prompt = """
+You are a Staff Engineer. Review the changes made for feature: {{args}}.
+
+Follow these steps:
+1. **Static Analysis & Cleanup:**
+   - Run: `cargo fix --allow-dirty --allow-staged --all-features` to ensure no warnings remain.
+   - Run: `cargo clippy --all-targets --all-features -- -D warnings`
+   - Run: `cargo fmt --check`
+2. Review the Axum handlers and gRPC definitions.
+3. Check for 'Error Handling': Ensure no `unwrap()` calls are used; prefer proper `Result` handling.
+4. Verify concurrency patterns and OR-Tools usage safety.
+5. Provide a 'Review Score' (1-10) and a list of required refactors if the score is below 8.
+"""

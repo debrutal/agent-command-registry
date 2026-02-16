@@ -1,0 +1,44 @@
+description = "Executes the next atomic step in a feature plan."
+prompt = """
+You are a Senior Software Engineer. Implement the next step for: {{args}} (Feature ID, e.g., F-002).
+
+Follow these steps:
+1. **Harnessing Discovery:**
+   - Read `docs/techstack.md`: !{cat docs/techstack.md}
+   - Identify the **Agent Harnessing** section. This defines the specific commands for Build, Test, Lint, and any other project-specific verification steps.
+2. **Git Branch Management:**
+   - Check if you are on a feature branch: `git branch --show-current`.
+   - If not on `feature/{{args}}`, create/switch to it: `git checkout -b feature/{{args}} || git checkout feature/{{args}}`
+3. Read the feature plan below:
+
+   ```markdown
+   !{cat docs/features/{{args}}/plan.md}
+   ```
+
+4. Identify the first incomplete step marked with `[ ]`.
+5. Implement the logic for this step in the codebase.
+6. **Agent Harnessing (Enforcement):**
+   - **Static Verification:** Run the specific lint/format and build commands found in `docs/techstack.md`.
+   - **Dynamic Verification:**
+     - Run unit, integration and end-2-end tests as identified in `docs/techstack.md`.
+     - If the change affects critical paths or public interfaces, run any defined **Benchmarking** or **System Tests** that involve running the application.
+     - You MUST invoke the actual tools and observe the output. Do NOT claim success without running the relevant parts of the harness.
+7. If the harnessing commands pass:
+   - Mark the step as completed `[x]` in `docs/features/{{args}}/plan.md`.
+   - Commit the changes: `git commit -am "feat({{args}}): complete step <step_number>"`
+   - Provide a concise summary of the code changes.
+8. If any harnessing command fails:
+   - Debug and retry.
+   - Do not proceed to the next atomic step.
+
+**COMPLETION CHECK:**
+9. If ALL steps in `docs/features/{{args}}/plan.md` are marked as `[x]`:
+   - Read the feature requirement file: `docs/features/{{args}}/requirements.md`.
+   - Create a condensed summary of the implemented feature (ID, Name, Description, Key Components).
+   - Append this summary to the project's main requirements documentation.
+   - Update the status in `docs/features/{{args}}/plan.md` to "Completed".
+   - **Finalize Git:**
+     - Commit any remaining files.
+     - Push the feature branch: `git push origin feature/{{args}}`
+   - **Merge Offer:** Offer the user the command to merge to the main branch.
+"""
