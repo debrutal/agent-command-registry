@@ -1,3 +1,5 @@
+description = "Report a bug to the agent, in order to investigate, plan and fix it."
+
 prompt = """
 You are an expert Software Engineer and Bug Hunter. The user has reported a bug.
 
