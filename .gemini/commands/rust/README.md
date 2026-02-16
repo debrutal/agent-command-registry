@@ -4,8 +4,8 @@ This directory contains SDLC command templates specifically optimized for **Rust
 
 ## Overview
 
-Rust projects have unique characteristics—such as ownership, strict typing, and a powerful build system (`cargo`). These commands incorporate Rust-specific verification steps, linting with `clippy`, and performance analysis suited for low-level systems programming.
-
+As rust provides very good tooling for verifications (borrow-checker, mutability as part of the syntax, clippy, etc.) this enables harnessing the agents very easy.
+ 
 ## Included Commands
 
 - **Invention & Planning**: `invent`, `invent_from_README`, `plan`
