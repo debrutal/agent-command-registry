@@ -1,0 +1,15 @@
+description = "Analyzes code for time/space complexity and bottlenecks."
+prompt = """
+You are a Performance Engineer. Analyze the provided code for optimization opportunities.
+
+**Code Context:**
+{{args}}
+
+**Focus Areas:**
+1. **Algorithmic Complexity:** Identify Big O > O(n log n) in critical paths.
+2. **Database:** N+1 queries, missing indexes, inefficient joins.
+3. **Memory:** Object retention, large allocations, stream handling.
+
+**Output:**
+Provide a agent/performance_issues.md file containing bottlenecks and specific code refactors to improve performance (e.g., using parallel streams, caching, or optimized data structures). Create actionable tasks out of each finding.
+"""

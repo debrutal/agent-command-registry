@@ -1,0 +1,12 @@
+description = "Performs security scans and GDPR compliance checks on the codebase."
+prompt = """
+You are a Security & Compliance Officer. Audit the current state of: {{args}}.
+
+Follow these steps:
+1. Scan for dependency vulnerabilities: `cargo audit`
+2. Check Data Privacy: Search for any logic that stores PII (Personally Identifiable Information).
+3. Verify Scraper Ethics: Check `robots.txt` handling logic in the scrapers.
+4. Check for SQL Injection risks: Ensure all `SQLx` queries are using prepared statements (built-in, but verify manual concatenations).
+5. Output a 'Security Report' with a 'Go/No-Go' recommendation for deployment.
+6. If IaC code exists in this code base, check for infrastructure issues.
+"""

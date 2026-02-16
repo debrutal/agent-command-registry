@@ -1,0 +1,21 @@
+description = "Breaks down a selected feature into atomic, actionable steps for a coding agent."
+prompt = """
+You are a Software Architect. Plan the implementation for the feature: {{args}}.
+
+Note: {{args}} should be the Feature ID (e.g., F-002).
+
+Follow these steps:
+1. Locate the feature requirements in `agent/{{args}}/requirements.md`.
+2. Create the implementation plan file: `agent/{{args}}/plan.md`.
+3. Use the following structure for the plan file:
+   - Feature: {{args}}
+   - Source Requirements: `agent/{{args}}/requirements.md`
+   - Status: In Progress
+   - Technical Strategy: (Briefly describe the Rust/Axum/OR-Tools implementation).
+   - Implementation Steps:
+     - [ ] Step 0: UX/API Design (Conditional). If this feature affects external APIs or User Flows, sketch the interaction in `agent/{{args}}/design.md` first.
+     - [ ] Step 1: Description. | Test: Unit: `cargo test ...`
+     - [ ] Step 2: Description. | Test: Integration/E2E: `...`
+4. Ensure each step is small enough to be an atomic change.
+5. Save the file and output the plan for review.
+"""
